@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Wallet, DollarSign, ArrowUpRight, ShieldCheck, CheckCircle2 } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Wallet, DollarSign, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/feedback/status-badge";

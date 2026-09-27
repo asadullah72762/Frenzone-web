@@ -1,6 +1,6 @@
 "use client";
 
-import { Users, Clock, Wallet, DollarSign, UserPlus, Bell, ArrowUpRight, ShieldCheck, Building2, AlertCircle } from "lucide-react";
+import { Users, Clock, Wallet, DollarSign, UserPlus, Bell, Building2, AlertCircle } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
@@ -66,7 +66,7 @@ export function AgencyDashboardView({
             )}
           </div>
           <p className="text-text-secondary mt-1 text-sm">
-            Monitor your managed creator network, stream hours, 20% agency commissions, and payout schedules.
+            Monitor your managed creator network, stream hours, 5% agency commissions, and payout schedules.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export function AgencyDashboardView({
         <StatCard
           label="Est. Monthly Commission"
           value={formatCurrency(data.estimatedCommissionMonth)}
-          detail="20% agency partnership split"
+          detail="5% agency partnership split"
           trend={{ value: "+18.0%", positive: true }}
           icon={<DollarSign className="h-5 w-5" />}
         />

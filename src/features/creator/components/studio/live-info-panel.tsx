@@ -1,6 +1,6 @@
 "use client";
 
-import { Radio, Tag, Info } from "lucide-react";
+import { Radio, Info } from "lucide-react";
 
 interface LiveInfoPanelProps {
   title: string;

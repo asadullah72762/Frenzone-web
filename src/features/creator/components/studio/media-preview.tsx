@@ -18,7 +18,6 @@ import {
   Settings,
   SwitchCamera,
   MessageSquare,
-  X,
   Activity,
 } from "lucide-react";
 import type { DeviceReadinessState } from "@/features/creator/hooks/use-media-devices";
@@ -75,8 +74,6 @@ export function MediaPreview({
   cameraStatus,
   microphoneStatus,
   cameraStatusMessage,
-  microphoneStatusMessage,
-  hasDeviceDisconnected,
   viewerCount = 0,
   totalDiamonds = 0,
   liveDurationFormatted = "00:00:00",

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Radio, ArrowLeft, Activity, ChevronDown, Mic, MicOff, Video, VideoOff, Settings, Power, Users, Gem, MessageSquare, SwitchCamera } from "lucide-react";
+import { Radio, ArrowLeft, ChevronDown, Mic, MicOff, Video, VideoOff, Settings, SwitchCamera } from "lucide-react";
 import { creatorLiveService, type LiveStatusResponse, type LiveSessionResponse } from "@/features/creator/services/creator-live.service";
 import { LiveAccessDeniedModal } from "@/features/creator/components/live-access-denied-modal";
 import { useMediaDevices } from "@/features/creator/hooks/use-media-devices";

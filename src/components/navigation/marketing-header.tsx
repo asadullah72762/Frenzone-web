@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Radio, Building2, Languages, ChevronDown, Menu, X } from "lucide-react";
+import { Radio, Building2, Languages, Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { authService } from "@/features/auth/services/auth.service";
+import type { Session } from "@/types/auth";
 
 const LANGUAGES = [
   { code: "en", label: "English" },
@@ -23,7 +24,7 @@ const LANGUAGES = [
 const RTL_LANGUAGES = ["ar", "ur", "he", "fa"];
 
 export function MarketingHeader() {
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState("English");
 
@@ -39,8 +40,9 @@ export function MarketingHeader() {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("frenzone_lang");
       if (saved) {
-        setLanguage(saved);
         applyLanguage(saved);
+        const timer = window.setTimeout(() => setLanguage(saved), 0);
+        return () => window.clearTimeout(timer);
       }
     }
   }, []);

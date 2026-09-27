@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, FileText, Presentation, Image as ImageIcon } from "lucide-react";
+import { Download, Presentation } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 

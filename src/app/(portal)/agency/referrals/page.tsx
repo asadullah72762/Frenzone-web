@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link2, Copy, Check, QrCode, Building2, Users, TrendingUp, Award, AlertCircle, RefreshCw } from "lucide-react";
+import { Link2, Copy, Check, Building2, Users, TrendingUp, AlertCircle, RefreshCw } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";

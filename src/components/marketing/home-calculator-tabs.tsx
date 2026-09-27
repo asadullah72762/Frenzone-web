@@ -2,15 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { User, Building2, Calculator, ArrowRight, Radio } from "lucide-react";
+import { User, Building2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCurrency } from "@/lib/formatting";
 import { authService } from "@/features/auth/services/auth.service";
+import type { Session } from "@/types/auth";
 
 export function HomeCalculatorTabs() {
   const [tab, setTab] = useState<"CREATOR" | "AGENCY">("CREATOR");
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
 
   useEffect(() => {
     authService
@@ -34,7 +34,7 @@ export function HomeCalculatorTabs() {
   // Calculations
   const creatorEstMonthly = Math.round((dailyHours * avgViewers * 0.15 * 0.01) * 22 * 100) / 100;
   const agencyGrossRevenue = creatorsCount * avgRevPerCreator;
-  const agencyEstCommission = Math.round(agencyGrossRevenue * 0.20);
+  const agencyEstCommission = Math.round(agencyGrossRevenue * 0.05);
 
   return (
     <Card className="p-6 md:p-8 bg-surface shadow-card border-brand/20">
@@ -163,7 +163,7 @@ export function HomeCalculatorTabs() {
           </div>
 
           <div className="rounded-2xl bg-gradient-to-br from-brand to-brand-hover p-6 text-white text-center space-y-3 shadow-elevated">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-soft">Est. Agency Commission (20%)</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-soft">Est. Agency Commission (5%)</span>
             <p className="text-4xl font-black">
               ${agencyEstCommission.toLocaleString()} <span className="text-sm font-semibold">USD / mo</span>
             </p>

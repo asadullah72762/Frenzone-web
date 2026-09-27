@@ -9,7 +9,6 @@ import {
   AlertCircle,
   Edit3,
   PlusCircle,
-  RefreshCw,
   Loader2,
   X,
   ShieldCheck,
@@ -131,7 +130,7 @@ export default function AgencyPayoutsPage() {
             Agency Payout & Settlement Settings
           </h1>
           <p className="text-text-secondary mt-1 text-sm">
-            Corporate Treasury bank wire settlement details for agency 20% stream revenue commission disbursements.
+            Corporate Treasury bank wire settlement details for agency 5% stream revenue commission disbursements.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -259,7 +258,7 @@ export default function AgencyPayoutsPage() {
             </div>
             <h3 className="text-lg font-bold text-text-primary">No Corporate Bank Account Configured</h3>
             <p className="text-sm text-text-secondary max-w-md mt-1 mb-4">
-              To receive monthly 20% stream revenue commission wires, please register your corporate bank account details.
+              To receive monthly 5% stream revenue commission wires, please register your corporate bank account details.
             </p>
             <Button variant="primary" onClick={() => setIsModalOpen(true)} icon={<PlusCircle className="h-4 w-4" />}>
               Configure Settlement Account

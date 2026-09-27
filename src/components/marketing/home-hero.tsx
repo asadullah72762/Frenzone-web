@@ -2,22 +2,23 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ShieldCheck, Radio } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { authService } from "@/features/auth/services/auth.service";
+import type { Session } from "@/types/auth";
 
 export function HomeHero() {
   const router = useRouter();
   const [demoLoading, setDemoLoading] = useState<"CREATOR" | "AGENCY" | null>(null);
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
 
-  useState(() => {
+  useEffect(() => {
     authService
       .getSession()
       .then((s) => setSession(s))
       .catch(() => setSession(null));
-  });
+  }, []);
 
   const user = session?.user;
   const isCreatorVerified = Boolean(user?.isCreatorVerified || user?.isCreator || user?.creatorStatus === "approved");

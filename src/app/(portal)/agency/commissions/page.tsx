@@ -1,6 +1,6 @@
 "use client";
 
-import { DollarSign, ShieldCheck, FileText, Download, RefreshCw, AlertCircle, Users } from "lucide-react";
+import { DollarSign, ShieldCheck, Download, RefreshCw, AlertCircle, Users } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ export default function AgencyCommissionsPage() {
   const data = comm || {
     period: "Current Billing Cycle",
     grossRevenue: { amount: "0.00", currency: "USD" },
-    agencyCommissionRatePercentage: 20,
+    agencyCommissionRatePercentage: 5,
     grossCommissionAmount: { amount: "0.00", currency: "USD" },
     platformFees: { amount: "0.00", currency: "USD" },
     netPayoutAmount: { amount: "0.00", currency: "USD" },
@@ -68,7 +68,7 @@ export default function AgencyCommissionsPage() {
             Agency Commission Statements
           </h1>
           <p className="text-text-secondary mt-1 text-sm">
-            Detailed breakdown of your 20% agency commission split per managed creator.
+            Detailed breakdown of your 5% agency commission split per managed creator.
           </p>
         </div>
         <Button variant="secondary" size="sm" icon={<Download className="h-4 w-4" />}>
@@ -137,7 +137,7 @@ export default function AgencyCommissionsPage() {
                         <span className="block text-xs font-normal text-text-muted">@{row.username}</span>
                       </td>
                       <td className="px-4 py-3 text-text-secondary">{formatCurrency(row.grossEarned)}</td>
-                      <td className="px-4 py-3 text-text-secondary">{row.agencyCommissionRatePercentage || 20}%</td>
+                      <td className="px-4 py-3 text-text-secondary">{row.agencyCommissionRatePercentage || 5}%</td>
                       <td className="px-4 py-3 text-right font-bold text-success">{formatCurrency(row.commissionEarned)}</td>
                     </tr>
                   ))}

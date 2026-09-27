@@ -4,12 +4,12 @@ export class ApiError extends Error {
   status: number;
   code?: string;
   fieldErrors?: Record<string, string>;
-  data?: any;
+  data?: unknown;
 
   constructor(
     message: string,
     status: number,
-    options?: { code?: string; fieldErrors?: Record<string, string>; data?: any }
+    options?: { code?: string; fieldErrors?: Record<string, string>; data?: unknown }
   ) {
     super(message);
     this.name = "ApiError";

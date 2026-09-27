@@ -15,6 +15,34 @@ export default function CreatorsPage() {
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const agencyBenefits = [
+    {
+      title: "Professional Training",
+      description:
+        "Get guidance and training from your agency to improve your live streams, audience engagement, content strategy, and performance.",
+    },
+    {
+      title: "Exclusive Events",
+      description:
+        "Get access to special Frenzone Live events, creator activities, campaigns, competitions, and agency opportunities.",
+    },
+    {
+      title: "Official PK Battles",
+      description:
+        "Participate in official Frenzone PK battles and special competitions organized for creators and agencies.",
+    },
+    {
+      title: "Free Verified Account",
+      description:
+        "Eligible creators represented by an approved Frenzone Agency can receive account verification at no additional cost while they remain eligible under the agency program.",
+    },
+    {
+      title: "More Exposure",
+      description:
+        "Increase your visibility through agency-supported promotions, official events, PK battles, campaigns, and Frenzone discovery opportunities.",
+    },
+  ];
+
   const faqs = [
     {
       q: "Who can apply for the Frenzone Creator Program?",
@@ -54,7 +82,7 @@ export default function CreatorsPage() {
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-base font-bold text-white shadow-sm hover:bg-brand-hover transition-colors"
             />
           </div>
-          <div className="overflow-hidden rounded-[2rem] aspect-square">
+          <div className="overflow-hidden rounded-4xl aspect-square">
             <img
               src="https://frenzone-creator-agency.frenzonelive.chatgpt.site/assets/pk-battle-cover.png"
               alt="Frenzone PK battle"
@@ -150,6 +178,34 @@ export default function CreatorsPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Why join agency section */}
+      <section className="py-16 bg-surface-muted">
+        <Container>
+          <div className="max-w-4xl mx-auto">
+            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-text-muted">Why join a Frenzone Agency?</p>
+            <h2 className="text-3xl font-bold text-text-primary md:text-4xl">
+              Joining an official Frenzone Live Agency gives creators more than representation.
+            </h2>
+            <p className="mt-4 text-lg text-text-secondary leading-relaxed">
+              It gives them access to support, opportunities, and tools designed to help them grow on the platform.
+            </p>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {agencyBenefits.map((item) => (
+                <div key={item.title} className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+                  <h3 className="text-lg font-bold text-text-primary">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-text-secondary">{item.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-brand/20 bg-brand/5 p-6 text-center">
+              <p className="text-2xl font-bold text-text-primary">Grow your audience. Build your community. Get recognized.</p>
             </div>
           </div>
         </Container>

@@ -169,8 +169,8 @@ export default function CreatorAgencyPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1">
                   <span className="text-xs text-text-muted">Agency Commission Split</span>
-                  <p className="text-sm font-bold text-text-primary">
-                    {contract?.commissionSplitRate || 20}% Agency Fee / {100 - (contract?.commissionSplitRate || 20)}% Creator Share
+                    <p className="text-sm font-bold text-text-primary">
+                    {contract?.commissionSplitRate || 5}% Agency Fee / {100 - (contract?.commissionSplitRate || 5)}% Creator Share
                   </p>
                   <p className="text-xs text-text-secondary">Standard revenue share for managed live streams</p>
                 </div>
@@ -247,9 +247,9 @@ export default function CreatorAgencyPage() {
                 <span className="text-text-muted">Assigned Manager:</span>{" "}
                 <span className="font-semibold text-text-primary">{contract?.managerName}</span> ({contract?.managerEmail})
               </div>
-              <div className="p-3 rounded-lg border border-border bg-surface">
+                <div className="p-3 rounded-lg border border-border bg-surface">
                 <span className="text-text-muted">Agreed Split:</span>{" "}
-                <span className="font-semibold text-text-primary">{contract?.commissionSplitRate || 20}% Agency Fee</span>
+                <span className="font-semibold text-text-primary">{contract?.commissionSplitRate || 5}% Agency Fee</span>
               </div>
             </div>
           </CardContent>
@@ -350,7 +350,7 @@ export default function CreatorAgencyPage() {
               </div>
               <h4 className="text-sm font-semibold text-text-primary">Transparent Commission</h4>
               <p className="text-xs text-text-secondary leading-relaxed">
-                Standard 20% agency splits are transparently tracked and calculated from authentic stream revenue.
+                Standard 5% agency splits are transparently tracked and calculated from authentic stream revenue.
               </p>
             </div>
 

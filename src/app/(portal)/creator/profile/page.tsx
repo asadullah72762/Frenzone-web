@@ -19,7 +19,6 @@ import { StatusBadge } from "@/components/feedback/status-badge";
 import { creatorService } from "@/features/creator/services/creator.service";
 import { useAsyncData } from "@/lib/hooks/use-async-data";
 import { FormSkeleton } from "@/components/ui/skeleton";
-import type { CreatorProfile } from "@/types/creator";
 
 export default function CreatorProfilePage() {
   const { data: profile, isLoading, error, refetch } = useAsyncData(

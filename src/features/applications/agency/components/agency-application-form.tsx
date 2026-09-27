@@ -3,7 +3,7 @@ import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect, type InputHTMLAttributes, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
-import { LogOut, LogIn, RefreshCw } from "lucide-react";
+import { LogIn } from "lucide-react";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";
 import { SupportingDocumentUpload } from "./supporting-document-upload";
@@ -11,6 +11,7 @@ import type { AgencyApplicationInput } from "../../types/application";
 import { agencyApplicationSchema } from "../schemas/agency-application.schema";
 import { agencyApplicationService } from "../services/agency-application.service";
 import { authService } from "@/features/auth/services/auth.service";
+import type { AuthUser } from "@/types/auth";
 
 export function AgencyApplicationForm() {
   const [serverError, setServerError] = useState<string>();
@@ -26,8 +27,8 @@ export function AgencyApplicationForm() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const [documents, setDocuments] = useState<{ name: string; url: string }[]>([]);
-  const [existingSession, setExistingSession] = useState<any>(null);
-  const [isLoadingSession, setIsLoadingSession] = useState(true);
+  const [existingSession, setExistingSession] = useState<AuthUser | null>(null);
+  const [, setIsLoadingSession] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(true);
 
   useEffect(() => {
@@ -37,12 +38,13 @@ export function AgencyApplicationForm() {
         : null;
 
     if (!token) {
-      setIsAuthenticated(false);
-      setIsLoadingSession(false);
-      return;
+      const timer = window.setTimeout(() => {
+        setIsAuthenticated(false);
+        setIsLoadingSession(false);
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
 
-    setIsAuthenticated(true);
     authService
       .getSession()
       .then((session) => {
@@ -66,9 +68,11 @@ export function AgencyApplicationForm() {
         supportingDocuments: documents,
       });
       setIsSuccess(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setServerError(
-        err.message || "Agency applications cannot be submitted at this time. Please try again.",
+        err instanceof Error
+          ? err.message
+          : "Agency applications cannot be submitted at this time. Please try again.",
       );
     }
   };

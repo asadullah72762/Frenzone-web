@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { AlertTriangle, ShieldAlert, Clock, ExternalLink, X } from "lucide-react";
+import { AlertTriangle, ShieldAlert, Clock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface LiveAccessDeniedModalProps {

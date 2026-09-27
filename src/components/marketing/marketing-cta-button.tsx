@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Radio, Building2 } from "lucide-react";
 import { authService } from "@/features/auth/services/auth.service";
+import type { Session } from "@/types/auth";
 
 interface MarketingCtaButtonProps {
   type: "creator" | "agency";
@@ -19,10 +20,9 @@ export function MarketingCtaButton({
   defaultText,
   defaultHref,
   className = "",
-  variant = "primary",
   icon = true,
 }: MarketingCtaButtonProps) {
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
 
   useEffect(() => {
     authService

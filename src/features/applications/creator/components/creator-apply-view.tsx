@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, Radio, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CreatorApplicationForm } from "./creator-application-form";
 import { authService } from "@/features/auth/services/auth.service";
+import type { Session } from "@/types/auth";
 
 export function CreatorApplyView() {
   const router = useRouter();
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {

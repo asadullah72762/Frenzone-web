@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: {
+    // Keep the legacy local variable working while exposing the Agora app ID
+    // to the browser, where the RTC SDK needs it.
+    NEXT_PUBLIC_AGORA_APP_ID:
+      process.env.NEXT_PUBLIC_AGORA_APP_ID || process.env.AGORA_APPID,
+  },
   async headers() {
     return [
       {

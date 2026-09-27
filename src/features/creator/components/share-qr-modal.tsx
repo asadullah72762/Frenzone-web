@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Copy, Check, Download, Share2, X, AlertCircle, RefreshCw, Sparkles, ShieldCheck } from "lucide-react";
 import QRCode from "qrcode";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export function ShareQrModal({
   const [copied, setCopied] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
-  const [isGeneratingQr, setIsGeneratingQr] = useState(false);
+  const [, setIsGeneratingQr] = useState(false);
 
   // Fetch or sync server-authoritative referral info
   const fetchReferralData = async () => {

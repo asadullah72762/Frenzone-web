@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Download, ExternalLink, Flame, ShieldCheck, Smartphone } from "lucide-react";
+import { ExternalLink, Flame, ShieldCheck, Smartphone } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { ReferralScanTracker } from "@/features/referrals/components/referral-scan-tracker";
 
 type Props = { params: Promise<{ referralCode: string }> };

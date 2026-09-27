@@ -1,6 +1,6 @@
 "use client";
 
-import { Video, VideoOff, Mic, MicOff, Settings, Radio, Power, CheckCircle2, AlertCircle } from "lucide-react";
+import { Video, VideoOff, Mic, MicOff, Settings, Radio, Power } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { DeviceReadinessState } from "@/features/creator/hooks/use-media-devices";
 

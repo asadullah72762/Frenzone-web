@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Clock, Users, DollarSign, Calendar } from "lucide-react";
+import { Clock, Users, DollarSign, Calendar } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { ChartSkeleton } from "@/components/ui/skeleton";
@@ -87,7 +87,7 @@ export default function AgencyPerformancePage() {
         <StatCard
           label="Net Agency Commission"
           value={formatCurrency(data.netAgencyCommission)}
-          detail="20% agency contract cut"
+          detail="5% agency contract cut"
           trend={{ value: "+18.0%", positive: true }}
           icon={<DollarSign className="h-5 w-5" />}
         />
@@ -100,7 +100,7 @@ export default function AgencyPerformancePage() {
             <div>
               <CardTitle>Agency Network Growth Trend (Last 5 Months)</CardTitle>
               <CardDescription>
-                Gross streaming revenue generated vs Net Agency Commission (20%).
+                Gross streaming revenue generated vs Net Agency Commission (5%).
               </CardDescription>
             </div>
             <div className="flex items-center space-x-2 text-xs text-text-muted font-medium">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Wallet, Gift, DollarSign, Users, Award, Calendar } from "lucide-react";
+import { Wallet, DollarSign, Calendar } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { ProgressBar } from "@/components/ui/progress-bar";
@@ -23,7 +23,7 @@ const emptyCreatorEarnings: CreatorEarningsBreakdown = {
 };
 
 export default function CreatorEarningsPage() {
-  const { data: earningsData, isLoading } = useAsyncData(
+  const { data: earningsData } = useAsyncData(
     () => creatorService.getEarnings(),
     [],
     400

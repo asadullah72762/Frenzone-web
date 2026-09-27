@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { UserPlus, Send, Mail, CheckCircle2, Clock, Search, AlertCircle, User } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { UserPlus, Send, CheckCircle2, Search, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/feedback/status-badge";
 import { DataTable, Column } from "@/components/tables/data-table";
@@ -32,8 +31,6 @@ export default function AgencyInvitationsPage() {
   // Debounced creator search effect (300ms)
   useEffect(() => {
     if (searchQuery.trim().length < 2) {
-      setSearchResults([]);
-      setIsSearching(false);
       return;
     }
 
@@ -80,9 +77,13 @@ export default function AgencyInvitationsPage() {
         setSuccess(false);
         setShowModal(false);
       }, 1500);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setIsSending(false);
-      setInviteError(err.message || "Failed to send invitation. Please verify the username or email.");
+      setInviteError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send invitation. Please verify the username or email."
+      );
     }
   };
 
@@ -91,8 +92,8 @@ export default function AgencyInvitationsPage() {
     try {
       await agencyService.cancelInvitation(id);
       refetch();
-    } catch (err: any) {
-      alert(err.message || "Failed to revoke invitation");
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Failed to revoke invitation");
     }
   };
 
@@ -178,8 +179,13 @@ export default function AgencyInvitationsPage() {
                       placeholder="Type username, name, or email..."
                       value={searchQuery}
                       onChange={(e) => {
-                        setSearchQuery(e.target.value);
+                        const value = e.target.value;
+                        setSearchQuery(value);
                         setSelectedCreator(null);
+                        if (value.trim().length < 2) {
+                          setSearchResults([]);
+                          setIsSearching(false);
+                        }
                       }}
                       className="w-full rounded-lg border border-border bg-surface pl-9 pr-8 py-2 text-sm text-text-primary outline-none focus:border-brand"
                     />
@@ -195,7 +201,7 @@ export default function AgencyInvitationsPage() {
                     <div className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-xl border border-border bg-surface shadow-modal divide-y divide-border-subtle">
                       {searchResults.length === 0 && !isSearching ? (
                         <div className="p-3 text-center text-xs text-text-muted">
-                          No registered creators found matching "{searchQuery}"
+                          No registered creators found matching &quot;{searchQuery}&quot;
                         </div>
                       ) : (
                         searchResults.map((cr) => (

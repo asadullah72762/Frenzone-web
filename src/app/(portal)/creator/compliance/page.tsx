@@ -13,7 +13,7 @@ import type { CreatorComplianceItem } from "@/types/creator";
 
 export default function CreatorCompliancePage() {
   const currentMonthStr = new Date().toISOString().slice(0, 7); // YYYY-MM
-  const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
+  const [selectedMonth] = useState(currentMonthStr);
 
   const { data: compliance, isLoading, error, refetch } = useAsyncData(
     () => creatorService.getCompliance(selectedMonth),

@@ -31,7 +31,6 @@ import { StatusBadge } from "@/components/feedback/status-badge";
 import { LiveAccessDeniedModal } from "@/features/creator/components/live-access-denied-modal";
 import {
   creatorApplicationService,
-  type ApplicationStatusResponse,
 } from "@/features/applications/creator/services/creator-application.service";
 import { creatorLiveService } from "@/features/creator/services/creator-live.service";
 import { useAsyncData } from "@/lib/hooks/use-async-data";
@@ -65,11 +64,11 @@ export default function CreatorApplicationPage() {
           message: status.message || "You are not authorized to broadcast from the Live Studio at this time.",
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setDeniedModal({
         isOpen: true,
         reason: "not_eligible",
-        message: err?.message || "Failed to verify live broadcasting authorization.",
+        message: err instanceof Error ? err.message : "Failed to verify live broadcasting authorization.",
       });
     } finally {
       setIsCheckingLive(false);

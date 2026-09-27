@@ -20,10 +20,10 @@ import { StatusBadge } from "@/components/feedback/status-badge";
 import { DataTable, Column } from "@/components/tables/data-table";
 import { creatorService } from "@/features/creator/services/creator.service";
 import { useAsyncData } from "@/lib/hooks/use-async-data";
-import type { SupportTicket, SupportTicketMessage } from "@/types/creator";
+import type { SupportTicket } from "@/types/creator";
 
 export default function CreatorSupportPage() {
-  const { data: tickets, isLoading, error, refetch } = useAsyncData(
+  const { data: tickets, isLoading, refetch } = useAsyncData(
     () => creatorService.getSupportTickets(),
     [],
     200

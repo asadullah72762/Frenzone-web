@@ -22,7 +22,13 @@ export type AuthUser = {
   agencyStatus?: string;
   identityApprovalStatus?: string;
   identityVerified?: boolean;
-  agencyMembership?: any;
+  agencyMembership?: {
+    agency_id?: {
+      _id?: string;
+      status?: string;
+      agency_name?: string;
+    };
+  };
   profilePicture?: string;
 };
 export type Session = { user: AuthUser; expiresAt: string };

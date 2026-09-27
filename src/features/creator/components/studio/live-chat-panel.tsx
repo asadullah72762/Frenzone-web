@@ -19,7 +19,6 @@ export function LiveChatPanel({
   latestGift,
   isBroadcasting,
   onSendHostComment,
-  variant = "overlay",
   className = "",
   onClose,
 }: LiveChatPanelProps) {

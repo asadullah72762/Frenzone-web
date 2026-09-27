@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, CreditCard, ShieldCheck, Flame, ShoppingBag, ArrowRight, Coins, Gem, Crown, Zap, Check, Sparkles } from "lucide-react";
+import { CheckCircle2, CreditCard, ShieldCheck, Flame, ShoppingBag, ArrowRight, Coins, Gem, Crown, Zap, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/formatting";

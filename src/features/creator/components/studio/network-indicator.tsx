@@ -1,6 +1,6 @@
 "use client";
 
-import { Wifi, WifiOff, Activity, CheckCircle2 } from "lucide-react";
+import { Wifi, WifiOff, Activity } from "lucide-react";
 import type { NetworkQualityInfo, StreamProfile } from "@/features/creator/hooks/use-agora-broadcast";
 
 interface NetworkIndicatorProps {

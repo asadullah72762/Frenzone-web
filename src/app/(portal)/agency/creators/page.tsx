@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Eye, Search, Filter, ShieldCheck, DollarSign } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/feedback/status-badge";
 import { DataTable, Column } from "@/components/tables/data-table";
@@ -57,7 +56,7 @@ export default function AgencyCreatorsPage() {
     },
     {
       key: "agencyCommission",
-      header: "Agency Split (20%)",
+      header: "Agency Split (5%)",
       align: "right",
       render: (item) => <span className="font-bold text-success">{formatCurrency(item.agencyCommission)}</span>,
     },
@@ -136,7 +135,7 @@ export default function AgencyCreatorsPage() {
               </div>
 
               <div className="rounded-lg border border-border p-3 bg-surface-muted/40">
-                <span className="text-text-muted">Agency Commission (20%)</span>
+                <span className="text-text-muted">Agency Commission (5%)</span>
                 <p className="text-base font-bold text-success mt-1">{formatCurrency(selectedCreator.agencyCommission)}</p>
               </div>
             </div>
