@@ -76,7 +76,7 @@ export function MarketingHeader() {
   const isAgencyVerified = Boolean(user?.isAgencyVerified || user?.agencyMembership?.agency_id?.status === "approved");
 
   const portalHref = isAgencyVerified ? "/agency" : isCreatorVerified ? "/creator" : "/login";
-  const portalLabel = isAgencyVerified ? "Agency workspace" : isCreatorVerified ? "Creator studio" : "Portal sign in";
+  const portalLabel = "Portal Sign in";
   const PortalIcon = isAgencyVerified ? Building2 : Radio;
 
   return (

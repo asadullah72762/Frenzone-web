@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { HomeHero } from "@/components/marketing/home-hero";
+import { ChoosePathway } from "@/components/marketing/choose-pathway";
 
 export const metadata: Metadata = {
   title: "Frenzone Creator & Agency Platform | Live Streaming & Talent Management",
@@ -21,6 +22,9 @@ export default function HomePage() {
     <div className="pb-4">
       {/* Hero */}
       <HomeHero />
+
+      {/* Choose Your Pathway section */}
+      <ChoosePathway />
 
       {/* PK battles gallery */}
       <section className="py-16">

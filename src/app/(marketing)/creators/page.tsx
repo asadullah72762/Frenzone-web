@@ -6,42 +6,7 @@ import { Container } from "@/components/layout/container";
 import { MarketingCtaButton } from "@/components/marketing/marketing-cta-button";
 
 export default function CreatorsPage() {
-  const [dailyHours, setDailyHours] = useState(3);
-  const [avgViewers, setAvgViewers] = useState(1500);
-
-  // Earnings estimation algorithm (mock frontend preview)
-  const estGiftsPerDay = (dailyHours * avgViewers * 0.15) * 0.01;
-  const estMonthlyEarnings = Math.round(estGiftsPerDay * 22 * 100) / 100;
-
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const agencyBenefits = [
-    {
-      title: "Professional Training",
-      description:
-        "Get guidance and training from your agency to improve your live streams, audience engagement, content strategy, and performance.",
-    },
-    {
-      title: "Exclusive Events",
-      description:
-        "Get access to special Frenzone Live events, creator activities, campaigns, competitions, and agency opportunities.",
-    },
-    {
-      title: "Official PK Battles",
-      description:
-        "Participate in official Frenzone PK battles and special competitions organized for creators and agencies.",
-    },
-    {
-      title: "Free Verified Account",
-      description:
-        "Eligible creators represented by an approved Frenzone Agency can receive account verification at no additional cost while they remain eligible under the agency program.",
-    },
-    {
-      title: "More Exposure",
-      description:
-        "Increase your visibility through agency-supported promotions, official events, PK battles, campaigns, and Frenzone discovery opportunities.",
-    },
-  ];
 
   const faqs = [
     {
@@ -111,101 +76,6 @@ export default function CreatorsPage() {
             <div className="rounded-3xl bg-surface p-6">
               <p className="text-4xl font-black text-text-primary">$100</p>
               <p className="mt-1 text-text-muted">payout threshold</p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Interactive Creator Earnings Estimator */}
-      <section id="calculator" className="py-16 border-b border-border">
-        <Container>
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl font-bold text-text-primary">Interactive Creator Earnings Estimator</h2>
-              <p className="text-sm text-text-secondary">
-                Estimate your potential monthly stream income based on daily streaming hours and average viewers.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-border bg-surface p-6 md:p-8">
-              <div className="grid gap-8 md:grid-cols-2 items-center">
-                <div className="space-y-6">
-                  <div>
-                    <div className="flex justify-between text-sm font-bold text-text-primary mb-2">
-                      <span>Daily Streaming Hours</span>
-                      <span className="text-brand">{dailyHours} Hours / Day</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={1}
-                      max={10}
-                      value={dailyHours}
-                      onChange={(e) => setDailyHours(Number(e.target.value))}
-                      className="w-full accent-brand cursor-pointer"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between text-sm font-bold text-text-primary mb-2">
-                      <span>Average Concurrent Viewers</span>
-                      <span className="text-brand">{avgViewers.toLocaleString()} Viewers</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={100}
-                      max={20000}
-                      step={100}
-                      value={avgViewers}
-                      onChange={(e) => setAvgViewers(Number(e.target.value))}
-                      className="w-full accent-brand cursor-pointer"
-                    />
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-brand p-6 text-white text-center space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-white/80">Estimated Monthly Revenue</span>
-                  <p className="text-4xl font-black">
-                    ${estMonthlyEarnings.toLocaleString()} <span className="text-sm font-semibold">USD</span>
-                  </p>
-                  <p className="text-xs text-white/70">Includes gifts, tips, and average subscriber retention.</p>
-                  <div className="pt-2">
-                    <MarketingCtaButton
-                      type="creator"
-                      defaultText="Start Earning as Creator"
-                      defaultHref="/creator-apply"
-                      className="w-full inline-flex items-center justify-center h-10 px-4 rounded-full font-bold bg-white text-brand hover:bg-white/90 text-sm"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Why join agency section */}
-      <section className="py-16 bg-surface-muted">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-text-muted">Why join a Frenzone Agency?</p>
-            <h2 className="text-3xl font-bold text-text-primary md:text-4xl">
-              Joining an official Frenzone Live Agency gives creators more than representation.
-            </h2>
-            <p className="mt-4 text-lg text-text-secondary leading-relaxed">
-              It gives them access to support, opportunities, and tools designed to help them grow on the platform.
-            </p>
-
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {agencyBenefits.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-                  <h3 className="text-lg font-bold text-text-primary">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-text-secondary">{item.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 rounded-2xl border border-brand/20 bg-brand/5 p-6 text-center">
-              <p className="text-2xl font-bold text-text-primary">Grow your audience. Build your community. Get recognized.</p>
             </div>
           </div>
         </Container>

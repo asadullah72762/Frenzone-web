@@ -6,11 +6,11 @@ export function MarketingFooter() {
     <footer className="bg-[#0e1320] text-white mt-auto">
       <Container className="py-12 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <div className="flex items-center rounded-2xl bg-white px-4 py-2">
+          <div className="flex items-center rounded-2xl bg-white px-5 py-3 shadow-md">
             <img
               src="/assets/frenzone-logo.png"
               alt="Frenzone Live"
-              className="h-8 w-auto object-contain"
+              className="h-12 sm:h-14 w-auto object-contain"
             />
           </div>
           <p className="text-sm text-white/70 max-w-xs">Creator and agency operations for Frenzone Live.</p>

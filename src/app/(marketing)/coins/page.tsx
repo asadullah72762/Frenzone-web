@@ -1,16 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Coins } from "lucide-react";
+import { Coins, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
 
 const MIN_COINS = 1000;
-const MAX_COINS = 2000000;
-const PERSONAL_DAILY_CAP = 2000000;
-const AGENCY_DAILY_CAP = 20000000;
+const PERSONAL_MAX_COINS = 2000000;
+const AGENCY_MAX_COINS = 20000000;
 const PERSONAL_DISCOUNT = 0.1;
 const AGENCY_DISCOUNT = 0.2;
-// In-app store reference rate: 1,000 coins = $12.97 reference ($11.68 with 10% discount)
 const COIN_TO_USD = 0.012975;
 
 export default function CoinsPage() {
@@ -20,13 +18,24 @@ export default function CoinsPage() {
 
   const isAgency = tab === "AGENCY";
   const discount = isAgency ? AGENCY_DISCOUNT : PERSONAL_DISCOUNT;
-  const dailyCap = isAgency ? AGENCY_DAILY_CAP : PERSONAL_DAILY_CAP;
+  const maxCoins = isAgency ? AGENCY_MAX_COINS : PERSONAL_MAX_COINS;
 
   const { reference, total } = useMemo(() => {
     const base = coinAmount * COIN_TO_USD;
     const discounted = base * (1 - discount);
-    return { reference: base, total: discounted };
+    return {
+      reference: base,
+      total: discounted,
+    };
   }, [coinAmount, discount]);
+
+  const handleTabChange = (newTab: "PERSONAL" | "AGENCY") => {
+    setTab(newTab);
+    const newMax = newTab === "AGENCY" ? AGENCY_MAX_COINS : PERSONAL_MAX_COINS;
+    if (coinAmount > newMax) {
+      setCoinAmount(newMax);
+    }
+  };
 
   if (state === "success") {
     return (
@@ -35,14 +44,14 @@ export default function CoinsPage() {
           <Coins className="h-8 w-8" />
         </div>
         <h1 className="mt-6 text-3xl font-bold text-text-primary">Request recorded.</h1>
-        <p className="mt-3 text-text-secondary">
+        <p className="mt-3 text-text-secondary leading-relaxed">
           Your request for {coinAmount.toLocaleString()} coins (${total.toFixed(2)}) has been stored. Frenzone confirms pricing and
           availability securely at checkout.
         </p>
         <button
           type="button"
           onClick={() => setState("select")}
-          className="mt-8 inline-flex items-center rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-hover transition-colors"
+          className="mt-8 inline-flex items-center rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-hover transition-colors cursor-pointer"
         >
           Back to coin store
         </button>
@@ -51,85 +60,116 @@ export default function CoinsPage() {
   }
 
   return (
-    <Container className="py-16 md:py-20">
-      <div className="max-w-2xl mx-auto text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-text-muted">Coin purchase portal</p>
-        <h1 className="mt-3 text-[clamp(36px,5vw,58px)] font-normal tracking-[-0.055em] text-text-primary leading-[0.98]">Choose coins with one simple slider.</h1>
-        <p className="mt-5 text-text-secondary leading-relaxed">
-          Every Frenzone app user can sign in with the same app credentials and buy coins for the same account. Personal purchases get
-          10% off up to 2M daily; approved Agency inventory purchases get 20% off up to 20M daily.
+    <Container className="py-14 sm:py-20">
+      {/* Header */}
+      <div className="max-w-4xl mx-auto text-center mb-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#71717a] mb-3">
+          COIN PURCHASE PORTAL
+        </p>
+        <h1 className="text-[clamp(36px,5vw,56px)] font-normal tracking-[-0.055em] text-[#18181b] leading-[1] whitespace-nowrap">
+          Choose coins with one simple slider.
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-[#71717a] leading-relaxed max-w-2xl mx-auto">
+          Every Frenzone app user can sign in with the same app credentials and buy coins for the same account. Personal purchases get 10% off up to 2M daily; approved Agency inventory purchases get 20% off up to 20M daily.
         </p>
       </div>
 
-      <div className="mt-12 max-w-3xl mx-auto rounded-3xl border border-border bg-surface p-2 sm:p-3">
-        {/* Tabs */}
-        <div className="grid grid-cols-2 gap-2">
+      {/* Main Single Card - Matches screenshot exactly */}
+      <div className="max-w-[720px] mx-auto rounded-[1.75rem] border border-[#e4e4e7] bg-white p-6 sm:p-10 shadow-sm">
+        {/* Tab Switcher */}
+        <div className="rounded-2xl bg-[#f4f4f5] p-1.5 grid grid-cols-2 gap-1 mb-8">
           <button
             type="button"
-            onClick={() => setTab("PERSONAL")}
-            className={`rounded-2xl py-4 text-sm sm:text-base font-bold transition-colors ${
-              tab === "PERSONAL" ? "bg-surface text-text-primary shadow-sm border border-border" : "text-text-muted hover:text-text-primary"
+            onClick={() => handleTabChange("PERSONAL")}
+            className={`rounded-xl py-3 px-4 text-sm font-bold transition-all cursor-pointer ${
+              tab === "PERSONAL"
+                ? "bg-white text-[#18181b] shadow-sm"
+                : "text-[#71717a] hover:text-[#18181b]"
             }`}
           >
             Personal app account
           </button>
           <button
             type="button"
-            onClick={() => setTab("AGENCY")}
-            className={`rounded-2xl py-4 text-sm sm:text-base font-bold transition-colors ${
-              tab === "AGENCY" ? "bg-surface text-text-primary shadow-sm border border-border" : "text-text-muted hover:text-text-primary"
+            onClick={() => handleTabChange("AGENCY")}
+            className={`rounded-xl py-3 px-4 text-sm font-bold transition-all cursor-pointer ${
+              tab === "AGENCY"
+                ? "bg-white text-[#18181b] shadow-sm"
+                : "text-[#71717a] hover:text-[#18181b]"
             }`}
           >
             Agency inventory
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between">
-            <span className="text-text-secondary">Coin amount</span>
-            <span className="flex items-center gap-2 text-4xl font-black text-text-primary">
+        {/* Amount Header */}
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-sm text-[#71717a]">Coin amount</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[#18181b]">
               {coinAmount.toLocaleString()}
-              <Coins className="h-6 w-6 text-brand" />
             </span>
+            <Coins className="h-6 w-6 text-[#ff8a00]" />
           </div>
+        </div>
 
+        {/* Custom Styled Range Slider */}
+        <div className="mb-2">
           <input
             type="range"
             min={MIN_COINS}
-            max={Math.min(MAX_COINS, dailyCap)}
+            max={maxCoins}
             step={1000}
-            value={Math.min(coinAmount, dailyCap)}
+            value={coinAmount}
             onChange={(e) => setCoinAmount(Number(e.target.value))}
-            className="w-full accent-brand cursor-pointer"
+            className="w-full accent-brand cursor-pointer h-2 bg-zinc-800 rounded-lg"
           />
-          <div className="flex justify-between text-sm text-text-muted">
-            <span>{MIN_COINS.toLocaleString()}</span>
-            <span>{Math.min(MAX_COINS, dailyCap).toLocaleString()}</span>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-surface-muted p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-text-muted">In-app reference</p>
-              <p className="mt-1 text-xl font-bold text-text-primary">${reference.toFixed(2)}</p>
-            </div>
-            <div className="rounded-2xl bg-surface-muted p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-text-muted">Portal discount</p>
-              <p className="mt-1 text-xl font-bold text-success">{Math.round(discount * 100)}% off</p>
-            </div>
-            <div className="rounded-2xl bg-surface-muted p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-text-muted">Estimated total</p>
-              <p className="mt-1 text-xl font-bold text-brand">${total.toFixed(2)}</p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setState("success")}
-            className="w-full rounded-full bg-brand py-4 text-base font-bold text-white shadow-sm hover:bg-brand-hover transition-colors"
-          >
-            Continue with {coinAmount.toLocaleString()} coins
-          </button>
         </div>
+
+        {/* Slider Min / Max Labels */}
+        <div className="flex justify-between text-xs text-[#a1a1aa] mb-8">
+          <span>{MIN_COINS.toLocaleString()}</span>
+          <span>{maxCoins.toLocaleString()}</span>
+        </div>
+
+        {/* 3 Stat Boxes */}
+        <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+          <div className="rounded-2xl bg-[#f4f4f5] p-4">
+            <p className="text-xs text-[#71717a] font-medium mb-1">In-app reference</p>
+            <p className="text-lg sm:text-xl font-bold text-[#18181b]">
+              ${reference.toFixed(2)}
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#f4f4f5] p-4">
+            <p className="text-xs text-[#71717a] font-medium mb-1">Portal discount</p>
+            <p className="text-lg sm:text-xl font-bold text-[#18181b]">
+              {Math.round(discount * 100)}%
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#f4f4f5] p-4">
+            <p className="text-xs text-[#71717a] font-medium mb-1">Estimated total</p>
+            <p className="text-lg sm:text-xl font-bold text-[#18181b]">
+              ${total.toFixed(2)}
+            </p>
+          </div>
+        </div>
+
+        {/* Notice Banner */}
+        <div className="rounded-2xl bg-[#fff7ed] border border-[#fed7aa] p-4 flex items-center gap-3 mb-6">
+          <ShieldCheck className="h-5 w-5 text-[#18181b] shrink-0" />
+          <p className="text-xs sm:text-sm text-[#18181b] font-medium">
+            Daily account limits are enforced. Payment completes after provider integration.
+          </p>
+        </div>
+
+        {/* Primary CTA Button */}
+        <button
+          type="button"
+          onClick={() => setState("success")}
+          className="w-full rounded-full bg-brand hover:bg-brand-hover py-4 text-base font-bold text-white transition-colors cursor-pointer shadow-sm"
+        >
+          Create purchase request
+        </button>
       </div>
     </Container>
   );

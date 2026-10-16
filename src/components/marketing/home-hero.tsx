@@ -42,11 +42,11 @@ export function HomeHero() {
 
   return (
     <Container className="pt-10 pb-16 md:pt-16 md:pb-24">
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
         {/* Left: copy */}
-        <div>
+        <div className="lg:col-span-5">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-text-muted">Frenzone live partner portal</p>
-          <h1 className="mt-4 text-[clamp(44px,6vw,72px)] font-normal tracking-[-0.055em] text-text-primary leading-[0.98]">
+          <h1 className="mt-4 text-[clamp(44px,5.5vw,68px)] font-normal tracking-[-0.055em] text-text-primary leading-[0.98]">
             Where creators and agencies{" "}
             <em className="text-brand not-italic">grow together.</em>
           </h1>
@@ -99,13 +99,13 @@ export function HomeHero() {
           </div>
         </div>
 
-        {/* Right: image with floating badge */}
-        <div className="relative">
-          <div className="overflow-hidden rounded-[2rem]">
+        {/* Right: image with floating badge (Increased Size) */}
+        <div className="relative lg:col-span-7">
+          <div className="overflow-hidden rounded-[2.25rem] shadow-xl border border-black/5 w-full">
             <img
               src="https://frenzone-creator-agency.frenzonelive.chatgpt.site/assets/frenzone-office.jpg"
               alt="Frenzone office"
-              className="h-full w-full object-cover aspect-[4/3]"
+              className="h-full w-full object-cover aspect-[4/3] sm:aspect-[16/11]"
             />
           </div>
           <div className="absolute bottom-6 left-6 right-6 sm:right-auto rounded-2xl bg-[#0e1320] px-6 py-5 text-white shadow-elevated sm:max-w-xs">
