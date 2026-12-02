@@ -1,5 +1,4 @@
 import { Inbox, LucideIcon } from "lucide-react";
-
 export function EmptyState({
   title,
   description,
